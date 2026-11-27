@@ -1,0 +1,50 @@
+{
+  "users": [
+    { "id": 1, "name": "Priya Nair" },
+    { "id": 2, "name": "Daniel Okafor" },
+    { "id": 3, "name": "Mei Lin" },
+    { "id": 4, "name": "Lucas Moreau" },
+    { "id": 5, "name": "Sara Haddad" }
+  ],
+  "tasks": [
+    { "id": 1, "title": "Design homepage hero section", "description": "New hero with product screenshot and CTA.", "status": "done", "priority": "high", "dueInDays": -6, "estimateHours": 8, "assigneeId": 3 },
+    { "id": 2, "title": "Set up CI pipeline", "description": "Lint, test and build on every pull request.", "status": "done", "priority": "high", "dueInDays": -4, "estimateHours": 5, "assigneeId": 2 },
+    { "id": 3, "title": "Write onboarding emails", "description": "Three-step welcome sequence for new users.", "status": "in-progress", "priority": "medium", "dueInDays": -2, "estimateHours": 6, "assigneeId": 5 },
+    { "id": 4, "title": "Fix login redirect loop", "description": "Users bounce between /login and /home after session expiry.", "status": "todo", "priority": "high", "dueInDays": -1, "estimateHours": 3, "assigneeId": 2 },
+    { "id": 5, "title": "Update privacy policy page", "description": "Reflect new analytics provider.", "status": "todo", "priority": "low", "dueInDays": 1, "estimateHours": 2, "assigneeId": 4 },
+    { "id": 6, "title": "Design pricing page", "description": "Three tiers with a comparison table.", "status": "in-progress", "priority": "high", "dueInDays": 2, "estimateHours": 10, "assigneeId": 3 },
+    { "id": 7, "title": "Add dark mode toggle", "description": "Persist preference per user.", "status": "todo", "priority": "medium", "dueInDays": 3, "estimateHours": 4, "assigneeId": 1 },
+    { "id": 8, "title": "Migrate images to CDN", "description": "Move static assets and update URLs.", "status": "todo", "priority": "medium", "dueInDays": 4, "estimateHours": 6, "assigneeId": 4 },
+    { "id": 9, "title": "Customer interview notes", "description": "Summarise the five interviews from last sprint.", "status": "done", "priority": "low", "dueInDays": -8, "estimateHours": 3, "assigneeId": 5 },
+    { "id": 10, "title": "Refactor notification service", "description": "Split email and push channels.", "status": "todo", "priority": "medium", "dueInDays": 5, "estimateHours": 12, "assigneeId": 1 },
+    { "id": 11, "title": "Accessibility audit", "description": "Check contrast, focus order and labels.", "status": "todo", "priority": "high", "dueInDays": 6, "estimateHours": 8, "assigneeId": 3 },
+    { "id": 12, "title": "Plan Q3 roadmap workshop", "description": "Agenda, attendees and pre-reads.", "status": "in-progress", "priority": "medium", "dueInDays": 7, "estimateHours": 4, "assigneeId": 1 },
+    { "id": 13, "title": "Invoice PDF export", "description": "Download invoices as PDF from billing.", "status": "todo", "priority": "medium", "dueInDays": 8, "estimateHours": 9, "assigneeId": 2 },
+    { "id": 14, "title": "Clean up feature flags", "description": "Remove flags older than 90 days.", "status": "todo", "priority": "low", "dueInDays": 9, "estimateHours": 3, "assigneeId": 4 },
+    { "id": 15, "title": "Design system color tokens", "description": "Define semantic tokens for light and dark.", "status": "done", "priority": "medium", "dueInDays": -3, "estimateHours": 5, "assigneeId": 3 },
+    { "id": 16, "title": "Load test checkout API", "description": "Target 500 requests per second.", "status": "todo", "priority": "high", "dueInDays": 10, "estimateHours": 7, "assigneeId": 2 },
+    { "id": 17, "title": "Translate app to Spanish", "description": "Extract strings and send to translators.", "status": "todo", "priority": "low", "dueInDays": 12, "estimateHours": 10, "assigneeId": 5 },
+    { "id": 18, "title": "Weekly metrics dashboard", "description": "Signups, activation and churn.", "status": "in-progress", "priority": "medium", "dueInDays": 4, "estimateHours": 6, "assigneeId": 1 },
+    { "id": 19, "title": "Review support macros", "description": "Update canned replies for billing questions.", "status": "todo", "priority": "low", "dueInDays": 14, "estimateHours": 2, "assigneeId": 5 },
+    { "id": 20, "title": "Upgrade Angular version", "description": "Follow the update guide and fix deprecations.", "status": "todo", "priority": "high", "dueInDays": 15, "estimateHours": 8, "assigneeId": 2 },
+    { "id": 21, "title": "Write release notes", "description": "Summarise changes for the next release.", "status": "todo", "priority": "medium", "dueInDays": 16, "estimateHours": 2, "assigneeId": 4 },
+    { "id": 22, "title": "Archive old projects", "description": "Move inactive projects to cold storage.", "status": "done", "priority": "low", "dueInDays": -10, "estimateHours": 1, "assigneeId": 4 },
+    { "id": 23, "title": "Design mobile navigation", "description": "Bottom bar with four primary sections.", "status": "todo", "priority": "medium", "dueInDays": 18, "estimateHours": 6, "assigneeId": 3 }
+  ],
+  "comments": [
+    { "id": 1, "taskId": 1, "author": "Mei Lin", "text": "First draft is in Figma.", "createdAt": "2026-05-02T09:10:00Z" },
+    { "id": 2, "taskId": 1, "author": "Priya Nair", "text": "Looks great, ship it.", "createdAt": "2026-05-03T14:22:00Z" },
+    { "id": 3, "taskId": 2, "author": "Daniel Okafor", "text": "Pipeline runs in under 4 minutes.", "createdAt": "2026-05-04T11:00:00Z" },
+    { "id": 4, "taskId": 3, "author": "Sara Haddad", "text": "Email two needs a better subject line.", "createdAt": "2026-05-05T08:45:00Z" },
+    { "id": 5, "taskId": 4, "author": "Daniel Okafor", "text": "Reproduced with an expired refresh token.", "createdAt": "2026-05-06T16:30:00Z" },
+    { "id": 6, "taskId": 4, "author": "Lucas Moreau", "text": "Could be the auth guard order.", "createdAt": "2026-05-06T17:02:00Z" },
+    { "id": 7, "taskId": 6, "author": "Mei Lin", "text": "Waiting on final prices from sales.", "createdAt": "2026-05-07T10:15:00Z" },
+    { "id": 8, "taskId": 7, "author": "Priya Nair", "text": "Use the new color tokens.", "createdAt": "2026-05-08T12:40:00Z" },
+    { "id": 9, "taskId": 10, "author": "Priya Nair", "text": "Keep the public API unchanged.", "createdAt": "2026-05-09T09:00:00Z" },
+    { "id": 10, "taskId": 11, "author": "Mei Lin", "text": "Starting with the checkout flow.", "createdAt": "2026-05-10T15:20:00Z" },
+    { "id": 11, "taskId": 12, "author": "Priya Nair", "text": "Room booked for Thursday.", "createdAt": "2026-05-11T13:05:00Z" },
+    { "id": 12, "taskId": 16, "author": "Daniel Okafor", "text": "Need a staging copy of the payments DB.", "createdAt": "2026-05-12T10:50:00Z" },
+    { "id": 13, "taskId": 18, "author": "Priya Nair", "text": "Add a week-over-week column.", "createdAt": "2026-05-13T11:35:00Z" },
+    { "id": 14, "taskId": 20, "author": "Daniel Okafor", "text": "Run the migration schematics first.", "createdAt": "2026-05-14T09:30:00Z" }
+  ]
+}
