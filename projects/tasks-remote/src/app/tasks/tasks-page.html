@@ -1,0 +1,23 @@
+<section data-testid="tasks-page">
+  <div class="page-head">
+    <h1>Tasks</h1>
+    <div class="head-actions">
+      <button type="button" class="btn" data-testid="refresh" [disabled]="store.loading()" (click)="store.load()">Refresh</button>
+      <a class="btn primary" routerLink="/tasks/new">New task</a>
+    </div>
+  </div>
+
+  <app-task-filter-bar (filterChange)="onFilterChange($event)" />
+
+  @if (store.error()) {
+    <div class="alert" role="alert" data-testid="error-message">
+      <span>{{ store.error() }}</span>
+      <button type="button" class="btn" data-testid="retry" (click)="store.load()">Retry</button>
+    </div>
+  } @else if (!store.loaded()) {
+    <p class="muted" data-testid="loading">Loading tasks…</p>
+  } @else {
+    <app-task-list [tasks]="visible()" (toggle)="store.toggle($event)" (remove)="store.remove($event.id)" />
+    <app-pagination [page]="page()" [totalPages]="pageCount()" (pageChange)="page.set($event)" />
+  }
+</section>

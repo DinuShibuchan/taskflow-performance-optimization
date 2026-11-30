@@ -11,6 +11,9 @@
     "isolatedModules": true,
     "experimentalDecorators": true,
     "importHelpers": true,
+    "paths": {
+      "shared": ["./projects/shared/src/public-api.ts", "./dist/shared"]
+    },
     "target": "ES2022",
     "module": "preserve"
   },
@@ -26,6 +29,30 @@
     },
     {
       "path": "./tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/shell/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/shell/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/tasks-remote/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/tasks-remote/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/stats-remote/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/stats-remote/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/shared/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/shared/tsconfig.spec.json"
     }
   ]
 }

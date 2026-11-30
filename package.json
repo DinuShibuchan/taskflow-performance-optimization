@@ -4,10 +4,16 @@
   "scripts": {
     "ng": "ng",
     "start": "node scripts/start.mjs",
-    "start:app": "ng serve --proxy-config proxy.conf.json",
     "api": "node mock-api/server.mjs",
-    "build": "ng build",
-    "test": "ng test"
+    "build": "ng build shared && ng build tasks-remote && ng build stats-remote && ng build shell",
+    "build:shared": "ng build shared",
+    "build:shell": "ng build shell",
+    "build:tasks": "ng build tasks-remote",
+    "build:stats": "ng build stats-remote",
+    "serve:shell": "ng serve shell",
+    "serve:tasks": "ng serve tasks-remote",
+    "serve:stats": "ng serve stats-remote",
+    "test": "ng test shared --watch=false && ng test shell --watch=false && ng test tasks-remote --watch=false && ng test stats-remote --watch=false"
   },
   "private": true,
   "packageManager": "npm@11.17.0",
@@ -21,9 +27,11 @@
     "chart.js": "^4.6.2",
     "lodash": "^4.18.1",
     "rxjs": "~7.8.0",
-    "tslib": "^2.3.0"
+    "tslib": "^2.3.0",
+    "es-module-shims": "^2.8.0"
   },
   "devDependencies": {
+    "@angular-architects/native-federation": "^22.3.0",
     "@angular/build": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.0",
@@ -31,6 +39,7 @@
     "jsdom": "^31.0.0",
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",
-    "vitest": "^5.0.0"
+    "vitest": "^5.0.0",
+    "@softarc/native-federation-orchestrator": "^4.10.0"
   }
 }

@@ -1,0 +1,73 @@
+<section>
+  <a class="back" routerLink="/tasks">← All tasks</a>
+  <h1>{{ taskId() === null ? 'New task' : 'Edit task' }}</h1>
+
+  <form class="card" [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <div class="field">
+      <label for="title">Title</label>
+      <input id="title" data-testid="title" formControlName="title" />
+      @if (form.controls.title.touched && form.controls.title.invalid) {
+        <p class="field-error" data-testid="error-title">Title is required (3–80 characters).</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="description">Description</label>
+      <textarea id="description" data-testid="description" rows="3" formControlName="description"></textarea>
+    </div>
+
+    <div class="two">
+      <div class="field">
+        <label for="status">Status</label>
+        <select id="status" formControlName="status">
+          <option value="todo">To do</option>
+          <option value="in-progress">In progress</option>
+          <option value="done">Done</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="priority">Priority</label>
+        <select id="priority" formControlName="priority">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="field">
+        <label for="dueDate">Due date</label>
+        <input id="dueDate" type="date" data-testid="dueDate" formControlName="dueDate" />
+        @if (form.controls.dueDate.touched && form.controls.dueDate.invalid) {
+          <p class="field-error" data-testid="error-dueDate">Pick a due date that is today or later.</p>
+        }
+      </div>
+      <div class="field">
+        <label for="estimateHours">Estimate (hours)</label>
+        <input id="estimateHours" type="number" data-testid="estimateHours" formControlName="estimateHours" />
+        @if (form.controls.estimateHours.touched && form.controls.estimateHours.invalid) {
+          <p class="field-error" data-testid="error-estimateHours">Estimate must be between 1 and 40 hours.</p>
+        }
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="assigneeId">Assignee</label>
+      <select id="assigneeId" data-testid="assigneeId" formControlName="assigneeId">
+        <option [ngValue]="null" disabled>Choose a person…</option>
+        @for (user of users(); track user.id) {
+          <option [ngValue]="user.id">{{ user.name }}</option>
+        }
+      </select>
+      @if (form.controls.assigneeId.touched && form.controls.assigneeId.invalid) {
+        <p class="field-error" data-testid="error-assigneeId">Choose who will work on this task.</p>
+      }
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn primary" data-testid="save" [disabled]="form.invalid">Save task</button>
+      <a class="btn" routerLink="/tasks">Cancel</a>
+    </div>
+  </form>
+</section>
