@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, PLATFORM_ID, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { TaskStore } from 'shared';
 
@@ -30,12 +31,15 @@ import { TaskStore } from 'shared';
   `,
 })
 export class Header implements OnInit {
+  private readonly platformId = inject(PLATFORM_ID);
   private readonly store = inject(TaskStore);
   protected readonly openCount = this.store.openCount;
 
   ngOnInit() {
-    if (!this.store.loaded() && !this.store.loading()) {
-      this.store.load();
+    if (isPlatformBrowser(this.platformId)) {
+      if (!this.store.loaded() && !this.store.loading()) {
+        this.store.load();
+      }
     }
   }
 }

@@ -290,9 +290,54 @@ npm run build:tasks
 npm run build:stats
 ```
 
+### Running Server-Side Rendering (SSR)
+To run the production Node Express SSR server:
+```bash
+# Build all projects first
+npm run build
+
+# Start the SSR server
+npm run serve:ssr
+```
+The SSR server starts listening at `http://localhost:4200` (or the port specified by `$env:PORT`).
+
 ---
 
-## 9. Testing & Validation
+## 9. Server-Side Rendering (SSR) & Hybrid Hydration Architecture
+
+The Shell application implements enterprise-grade Server-Side Rendering aligned with modern Angular SSR architecture (`@angular/ssr`):
+
+### 1. Engine & Runtime
+- **Node Express Server (`projects/shell/src/server.ts`):** Driven by `AngularNodeAppEngine` from `@angular/ssr/node`, managing server lifecycle, static asset caching with `express.static`, and stream responses.
+- **Server Bootstrap (`projects/shell/src/main.server.ts`):** Server bootstrap receiving `BootstrapContext` for SSR requests.
+
+### 2. Client Hydration with Event Replay
+- Configured in `projects/shell/src/app/app.config.ts`:
+  ```ts
+  provideHttpClient(withFetch()),
+  provideClientHydration(withEventReplay(), withIncrementalHydration())
+  ```
+- **Zero Layout Shift:** Preserves DOM rendered on the server during client boot.
+- **Event Replay Contract (`withEventReplay`):** Captures user interactions (clicks, keyboard inputs) occurred prior to hydration via inline jsaction scripts and replays them immediately once client JavaScript initializes.
+
+### 3. Hybrid Server Routing (`ServerRoute[]`)
+Configured in `projects/shell/src/app/app.routes.server.ts`:
+```ts
+export const serverRoutes: ServerRoute[] = [
+  { path: '', renderMode: RenderMode.Client },
+  { path: 'tasks', renderMode: RenderMode.Client },
+  { path: 'tasks/**', renderMode: RenderMode.Client },
+  { path: 'stats', renderMode: RenderMode.Client },
+  { path: 'stats/**', renderMode: RenderMode.Client },
+  { path: '**', renderMode: RenderMode.Server },
+];
+```
+- **Micro Frontend Remotes (`RenderMode.Client`):** Remotes (`tasks` and `stats`) are loaded dynamically in the browser from independent origins via Native Federation without blocking server rendering.
+- **Shell & Fallback (`RenderMode.Server`):** Shell layout and server routes (e.g. 404 Not Found) are rendered on the server with full HTML and hydration headers.
+
+---
+
+## 10. Testing & Validation
 
 ```bash
 npm test
@@ -301,11 +346,9 @@ Executes all unit and smoke tests across all projects (`shared`, `shell`, `tasks
 
 ---
 
-## 10. Known Limitations & Future Improvements
+## 11. Known Limitations & Future Improvements
 
-1. **Server-Side Rendering (SSR):**
-   Per architectural requirements, SSR has been deliberately omitted in this phase. It will be added in a subsequent phase after MFE stabilization.
-2. **Dynamic Manifest Configuration for Production:**
-   Currently, `federation.manifest.json` points to `localhost` ports. For production deployment, manifest URLs can be injected dynamically via environment variables or loaded from a centralized configuration service / edge CDN.
-3. **Cross-Micro-Frontend Telemetry:**
+1. **Dynamic Remote Manifest for Multi-Environment Deployment:**
+   Currently, `federation.manifest.json` points to local ports. In multi-stage cloud deployments (dev, staging, prod), manifest URLs can be resolved dynamically via edge config or environment variables.
+2. **Cross-Micro-Frontend Telemetry:**
    Future enhancements could include an observability / analytics interceptor in `shared` to trace user interactions across remotes.

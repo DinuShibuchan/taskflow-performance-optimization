@@ -90,7 +90,8 @@
           "builder": "@angular-architects/native-federation:build",
           "options": {
             "cacheExternalArtifacts": true,
-            "tsConfig": "projects/shell/tsconfig.federation.json"
+            "tsConfig": "projects/shell/tsconfig.federation.json",
+            "ssr": true
           },
           "configurations": {
             "production": {
@@ -135,7 +136,18 @@
             ],
             "polyfills": [
               "es-module-shims"
-            ]
+            ],
+            "server": "projects/shell/src/main.server.ts",
+            "prerender": false,
+            "ssr": {
+              "entry": "projects/shell/src/server.ts"
+            },
+            "security": {
+              "allowedHosts": [
+                "localhost",
+                "127.0.0.1"
+              ]
+            }
           },
           "configurations": {
             "production": {
@@ -415,6 +427,5 @@
         }
       }
     }
-  },
-  "defaultProject": "shell"
+  }
 }
